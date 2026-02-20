@@ -1,0 +1,34 @@
+<h2>Produits</h2>
+
+<select (change)="selectedCategory.set($any($event.target).value)">
+  @for (cat of categories(); track cat) {
+    <option [value]="cat">{{cat}}</option>
+  }
+</select>
+
+<div class="grid">
+  @for (product of filteredProducts(); track product.id) {
+    <div class="card">
+
+      <h3>{{product.productName}}</h3>
+      <p>{{product.category}}</p>
+
+      <p>Prix HT : {{product.price | currency}}</p>
+      <p>Prix TTC : {{getTTC(product) | currency}}</p>
+
+      @if (product.quantity === 0) {
+        <span class="not">Non disponible</span>
+      } @else {
+        <input type="number" min="1"
+          [(ngModel)]="quantities[product.id]" />
+
+          <button
+          [disabled]="!quantities[product.id] || quantities[product.id] <= 0"
+          (click)="add(product)">
+          Ajouter
+        </button>
+      }
+
+    </div>
+  }
+</div>
